@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>守護之心｜核心體驗與遊戲規則</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --olive: #5E6B2C;
+    --olive-mid: #7A8A3A;
+    --olive-light: #C8CE9A;
+    --olive-pale: #EDF0DC;
+    --olive-bg: #F4F5EE;
+    --stone: #3A3830;
+    --stone-mid: #6B6860;
+    --stone-light: #B8B5AC;
+    --cream: #FAFAF6;
+    --white: #FFFFFF;
+    --rose-soft: #F5EBE8;
+    --amber-soft: #F5F0E8;
+    --sky-soft: #E8EFF5;
+    --emerald-soft: #E8F5EF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--olive-bg);
+    font-family: 'Noto Sans TC', sans-serif;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+
+  .page-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 56px 32px 80px;
+  }
+
+  /* ── 頁首 ── */
+  .doc-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--olive);
+    padding-bottom: 20px;
+    margin-bottom: 52px;
+  }
+  .doc-title-block {}
+  .doc-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--olive-mid);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .doc-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--stone);
+    line-height: 1.2;
+  }
+  .doc-subtitle {
+    font-size: 13px;
+    color: var(--stone-mid);
+    margin-top: 4px;
+  }
+  .doc-badge {
+    font-size: 11px;
+    color: var(--olive);
+    border: 1px solid var(--olive-light);
+    border-radius: 20px;
+    padding: 6px 14px;
+    white-space: nowrap;
+  }
+
+  /* ── 章節標題 ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .section-num {
+    width: 36px;
+    height: 36px;
+    background: var(--olive);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Noto Serif TC', serif;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--stone);
+  }
+  .section-desc {
+    font-size: 12px;
+    color: var(--stone-mid);
+    margin-top: 2px;
+  }
+
+  /* ── 四大核心體驗 ── */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 52px;
+  }
+
+  .exp-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 24px 24px 20px;
+    border: 1px solid #E2E5D4;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .exp-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .exp-card.c1::before { background: #D4804A; }
+  .exp-card.c2::before { background: #4A8C6B; }
+  .exp-card.c3::before { background: #4A6B8C; }
+  .exp-card.c4::before { background: #7A4A8C; }
+
+  .exp-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    border-radius: 20px;
+    padding: 3px 10px;
+    margin-bottom: 14px;
+  }
+  .exp-tag.c1 { background: #FBF0EA; color: #A05030; }
+  .exp-tag.c2 { background: #EAF4EF; color: #2D6B4A; }
+  .exp-tag.c3 { background: #EAF0F4; color: #2D4A6B; }
+  .exp-tag.c4 { background: #F0EAF4; color: #5A2D6B; }
+
+  .exp-num {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--stone-light);
+    margin-bottom: 4px;
+  }
+  .exp-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--stone);
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  .exp-block {
+    margin-bottom: 12px;
+  }
+  .exp-block-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--stone-light);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .exp-block-text {
+    font-size: 12.5px;
+    color: var(--stone-mid);
+    line-height: 1.65;
+  }
+
+  .exp-mech-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+  }
+  .mech-pill {
+    font-size: 10px;
+    background: var(--olive-pale);
+    color: var(--olive);
+    border-radius: 10px;
+    padding: 3px 9px;
+    font-weight: 500;
+  }
+
+  .section-divider {
+    height: 1px;
+    background: var(--olive-light);
+    opacity: 0.5;
+    margin: 52px 0;
+  }
+
+  /* ── 規則摘要 ── */
+  .rules-intro {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .rule-meta-card {
+    background: var(--white);
+    border: 1px solid #E2E5D4;
+    border-radius: 12px;
+    padding: 16px 16px 14px;
+    text-align: center;
+  }
+  .rule-meta-label {
+    font-size: 10px;
+    color: var(--stone-light);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+  }
+  .rule-meta-value {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--olive);
+  }
+  .rule-meta-sub {
+    font-size: 10px;
+    color: var(--stone-mid);
+    margin-top: 3px;
+  }
+
+  /* ── 流程卡 ── */
+  .phase-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .phase-card {
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    border: 1px solid transparent;
+  }
+  .phase-card.crisis {
+    background: var(--rose-soft);
+    border-color: #E8C8C0;
+  }
+  .phase-card.action {
+    background: var(--amber-soft);
+    border-color: #E8DCC0;
+  }
+  .phase-card.bonfire {
+    background: var(--emerald-soft);
+    border-color: #C0E8D0;
+  }
+  .phase-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    margin-bottom: 8px;
+  }
+  .phase-card.crisis .phase-label { color: #A04030; }
+  .phase-card.action .phase-label { color: #A07030; }
+  .phase-card.bonfire .phase-label { color: #307050; }
+  .phase-name {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--stone);
+  }
+  .phase-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .phase-items li {
+    font-size: 11.5px;
+    color: var(--stone-mid);
+    padding-left: 14px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .phase-items li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--stone-light);
+    font-weight: 700;
+  }
+
+  /* ── 關鍵規則卡 ── */
+  .key-rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .key-rule-card {
+    background: var(--white);
+    border: 1px solid #E2E5D4;
+    border-radius: 14px;
+    padding: 18px 18px 16px;
+    display: flex;
+    gap: 14px;
+  }
+  .key-rule-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    font-weight: 700;
+    font-family: 'Noto Serif TC', serif;
+  }
+  .ki1 { background: #FBF0EA; color: #A05030; }
+  .ki2 { background: #F0EAF4; color: #5A2D6B; }
+  .ki3 { background: #EAF0F4; color: #2D4A6B; }
+  .ki4 { background: #FBF5EA; color: #A08030; }
+  .ki5 { background: #EAF4EF; color: #2D6B4A; }
+  .key-rule-body {}
+  .key-rule-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--stone);
+    margin-bottom: 5px;
+  }
+  .key-rule-text {
+    font-size: 11.5px;
+    color: var(--stone-mid);
+    line-height: 1.6;
+  }
+  .key-rule-highlight {
+    display: inline-block;
+    background: var(--olive-pale);
+    color: var(--olive);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: 10.5px;
+    font-weight: 500;
+    margin-top: 6px;
+  }
+
+  /* ── 地圖圖示 ── */
+  .map-legend {
+    background: var(--white);
+    border: 1px solid #E2E5D4;
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 10px;
+  }
+  .map-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 8px;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .mt-center { background: #1C1C1C; }
+  .mt-safe { background: #F8F8F6; border: 1px solid #D8D8D0; }
+  .mt-risk { background: #FEF2F2; border: 1px solid #FCA5A5; }
+  .mt-station { background: #FEF3C7; border: 1px solid #FCD34D; }
+  .mt-shelter { background: #EFF6FF; border: 1px solid #93C5FD; }
+  .tile-hex {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+  .tile-name {
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .mt-center .tile-name { color: #C8CE9A; }
+  .mt-safe .tile-name { color: #5A5A50; }
+  .mt-risk .tile-name { color: #991B1B; }
+  .mt-station .tile-name { color: #92400E; }
+  .mt-shelter .tile-name { color: #1E40AF; }
+  .tile-effect {
+    font-size: 9.5px;
+    line-height: 1.4;
+  }
+  .mt-center .tile-effect { color: #8A9A4A; }
+  .mt-safe .tile-effect { color: #6B6860; }
+  .mt-risk .tile-effect { color: #B45309; }
+  .mt-station .tile-effect { color: #92400E; }
+  .mt-shelter .tile-effect { color: #1E40AF; }
+
+  /* ── 壓力里程碑 ── */
+  .pressure-bar {
+    background: var(--white);
+    border: 1px solid #E2E5D4;
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 28px;
+  }
+  .pressure-track {
+    display: flex;
+    align-items: stretch;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 44px;
+    margin-bottom: 16px;
+    border: 1px solid #E2E5D4;
+  }
+  .pressure-seg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: 'Noto Serif TC', serif;
+    color: white;
+    transition: flex 0.3s;
+  }
+  .ps-green { background: #22C55E; flex: 3; }
+  .ps-amber { background: #F59E0B; flex: 3; }
+  .ps-red { background: #EF4444; flex: 4; }
+  .pressure-milestones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .pm-card {
+    border-radius: 10px;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+  }
+  .pm-card.pm3 { background: #EAF4EF; border-color: #C0E8D0; }
+  .pm-card.pm6 { background: #FBF5EA; border-color: #E8DCC0; }
+  .pm-card.pm10 { background: #FEF2F2; border-color: #FECACA; }
+  .pm-val {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .pm-card.pm3 .pm-val { color: #166534; }
+  .pm-card.pm6 .pm-val { color: #92400E; }
+  .pm-card.pm10 .pm-val { color: #991B1B; }
+  .pm-effect {
+    font-size: 11px;
+    line-height: 1.55;
+  }
+  .pm-card.pm3 .pm-effect { color: #166534; }
+  .pm-card.pm6 .pm-effect { color: #92400E; }
+  .pm-card.pm10 .pm-effect { color: #991B1B; }
+
+  /* ── 頁腳 ── */
+  .doc-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--olive-light);
+  }
+  .footer-brand {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 13px;
+    color: var(--olive);
+    font-weight: 600;
+  }
+  .footer-meta {
+    font-size: 11px;
+    color: var(--stone-light);
+  }
+
+  @media print {
+    body { background: white; }
+    .page-wrap { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <!-- 頁首 -->
+  <header class="doc-header">
+    <div class="doc-title-block">
+      <div class="doc-eyebrow">守護之心 · 設計說明</div>
+      <div class="doc-title">核心體驗與遊戲規則</div>
+      <div class="doc-subtitle">給組內參考的設計理念圖卡</div>
+    </div>
+    <div class="doc-badge">V1 首輪桌測前 · 2026</div>
+  </header>
+
+  <!-- 章節三：四個核心體驗 -->
+  <div class="section-header">
+    <div class="section-num">三</div>
+    <div>
+      <div class="section-title">四個核心體驗</div>
+      <div class="section-desc">所有機制必須至少服務其中一個，這是設計的最高準則。</div>
+    </div>
+  </div>
+
+  <div class="exp-grid">
+
+    <!-- 體驗一 -->
+    <div class="exp-card c1">
+      <div class="exp-num">核心體驗 01</div>
+      <div class="exp-title">SR 和 SP 兩個都要顧<br><small style="font-size:13px;font-weight:400;color:#6B6860;">身心同等重要</small></div>
+      <div class="exp-tag c1">◆ 雙軌資源</div>
+      <div class="exp-block">
+        <div class="exp-block-label">設計意圖</div>
+        <div class="exp-block-text">災害情境中，心理創傷與生理傷害同樣真實。雙軌設計讓玩家在每次決策時都面對「要補身體還是補心理」的取捨，而不是跑一條數字。</div>
+      </div>
+      <div class="exp-block">
+        <div class="exp-block-label">對應機制</div>
+        <div class="exp-mech-pills">
+          <span class="mech-pill">物資站補 SR</span>
+          <span class="mech-pill">庇護所補 SP</span>
+          <span class="mech-pill">事件卡混搭需求</span>
+          <span class="mech-pill">任一歸零即失敗</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 體驗二 -->
+    <div class="exp-card c2">
+      <div class="exp-num">核心體驗 02</div>
+      <div class="exp-title">全員存活才算勝利<br><small style="font-size:13px;font-weight:400;color:#6B6860;">沒有人可以被犧牲</small></div>
+      <div class="exp-tag c2">◆ 共同生存</div>
+      <div class="exp-block">
+        <div class="exp-block-label">設計意圖</div>
+        <div class="exp-block-text">「要不要放棄那個快倒下的人」——答案是不行，這是規則，不是選擇。讓規則本身說出這件事，比口頭說教有力得多。</div>
+      </div>
+      <div class="exp-block">
+        <div class="exp-block-label">對應機制</div>
+        <div class="exp-mech-pills">
+          <span class="mech-pill">歸零後仍可被救回</span>
+          <span class="mech-pill">失敗判定在營火末</span>
+          <span class="mech-pill">陪伴標記介入</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 體驗三 -->
+    <div class="exp-card c3">
+      <div class="exp-num">核心體驗 03</div>
+      <div class="exp-title">AP 不夠用，要選誰先<br><small style="font-size:13px;font-weight:400;color:#6B6860;">壓力下的互助與取捨</small></div>
+      <div class="exp-tag c3">◆ 有限行動力</div>
+      <div class="exp-block">
+        <div class="exp-block-label">設計意圖</div>
+        <div class="exp-block-text">稀缺的 AP 讓每個決策都有重量。「補自己還是救隊友」「解事件還是去外圈補資源」——這些取捨是真實壓力的模擬，不是謎題。</div>
+      </div>
+      <div class="exp-block">
+        <div class="exp-block-label">對應機制</div>
+        <div class="exp-mech-pills">
+          <span class="mech-pill">每人 2AP</span>
+          <span class="mech-pill">0AP 相鄰互助</span>
+          <span class="mech-pill">壓力 6 互助門檻</span>
+          <span class="mech-pill">風險地格抉擇</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 體驗四 -->
+    <div class="exp-card c4">
+      <div class="exp-num">核心體驗 04</div>
+      <div class="exp-title">「我說出來」改變局勢<br><small style="font-size:13px;font-weight:400;color:#6B6860;">主動表意有後果</small></div>
+      <div class="exp-tag c4">◆ 開口的重量</div>
+      <div class="exp-block">
+        <div class="exp-block-label">設計意圖</div>
+        <div class="exp-block-text">兒少在高壓情境中常因不知如何開口而孤立無援。遊戲讓「主動說出來」與「資源回復」或「任務完成」直接掛鉤，練習這個動作。</div>
+      </div>
+      <div class="exp-block">
+        <div class="exp-block-label">對應機制</div>
+        <div class="exp-mech-pills">
+          <span class="mech-pill">任務須主動宣告</span>
+          <span class="mech-pill">「我在。」陪伴標記</span>
+          <span class="mech-pill">說書人技能回應</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- 章節四：遊戲規則摘要 -->
+  <div class="section-header">
+    <div class="section-num">四</div>
+    <div>
+      <div class="section-title">遊戲規則摘要</div>
+      <div class="section-desc">足夠讓人理解一局怎麼跑，不是完整規則書。</div>
+    </div>
+  </div>
+
+  <!-- 基本設置 -->
+  <div class="rules-intro">
+    <div class="rule-meta-card">
+      <div class="rule-meta-label">遊戲人數</div>
+      <div class="rule-meta-value">3–5</div>
+      <div class="rule-meta-sub">以 4 人為核心校準</div>
+    </div>
+    <div class="rule-meta-card">
+      <div class="rule-meta-label">固定回合</div>
+      <div class="rule-meta-value">7</div>
+      <div class="rule-meta-sub">對應 7 天的時間壓力</div>
+    </div>
+    <div class="rule-meta-card">
+      <div class="rule-meta-label">勝利條件</div>
+      <div class="rule-meta-value">全員 ＋ 2 任</div>
+      <div class="rule-meta-sub">全員存活 ＋ 完成至少 2 張任務</div>
+    </div>
+  </div>
+
+  <!-- 三階段流程 -->
+  <div class="phase-row">
+    <div class="phase-card crisis">
+      <div class="phase-label">第一階段</div>
+      <div class="phase-name">危機</div>
+      <ul class="phase-items">
+        <li>翻 1 張事件卡</li>
+        <li>立即執行效果</li>
+        <li>公告解決條件與未解懲罰</li>
+      </ul>
+    </div>
+    <div class="phase-card action">
+      <div class="phase-label">第二階段</div>
+      <div class="phase-name">行動</div>
+      <ul class="phase-items">
+        <li>順時針輪流，每人 2AP</li>
+        <li>可移動、用地格、投入事件</li>
+        <li>相鄰互助（0AP）、打牌（1AP）</li>
+        <li>回合結束後補 1 張牌（上限 3）</li>
+      </ul>
+    </div>
+    <div class="phase-card bonfire">
+      <div class="phase-label">第三階段</div>
+      <div class="phase-name">營火</div>
+      <ul class="phase-items">
+        <li>① 事件處理區結算</li>
+        <li>② 任務宣告（主動說出）</li>
+        <li>③ 風險地格停留扣損</li>
+        <li>④ 壓力 +1</li>
+        <li>⑤ 里程碑檢查</li>
+        <li>⑥ 狀態確認</li>
+        <li>⑦ 失敗檢查</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 關鍵規則卡 -->
+  <div class="key-rules-grid">
+    <div class="key-rule-card">
+      <div class="key-rule-icon ki1">投</div>
+      <div class="key-rule-body">
+        <div class="key-rule-title">事件處理區</div>
+        <div class="key-rule-text">0AP 投入 SR/SP，資源承諾後不退回。壓力 ≥ 3 時，需至少 2 名不同玩家實際投入才算解決事件。陪伴標記不計入投入。</div>
+        <div class="key-rule-highlight">壓力 3 → 需 2 人共同投入</div>
+      </div>
+    </div>
+    <div class="key-rule-card">
+      <div class="key-rule-icon ki2">宣</div>
+      <div class="key-rule-body">
+        <div class="key-rule-title">任務宣告</div>
+        <div class="key-rule-text">只能在營火階段主動說出，每輪最多 1 張。壓力 ≥ 6 後，若本輪無 0AP 相鄰互助，不得宣告任務。</div>
+        <div class="key-rule-highlight">壓力 6 → 必須先有互助才能宣告</div>
+      </div>
+    </div>
+    <div class="key-rule-card">
+      <div class="key-rule-icon ki3">在</div>
+      <div class="key-rule-body">
+        <div class="key-rule-title">陪伴標記「我在。」</div>
+        <div class="key-rule-text">不受距離限制，任何時刻皆可使用。效果二擇一：抵銷 1 點損失，或令對方立即回復 1SP。整局一次性，任務完成時全隊回復。</div>
+        <div class="key-rule-highlight">說出口才算使用</div>
+      </div>
+    </div>
+    <div class="key-rule-card">
+      <div class="key-rule-icon ki4">險</div>
+      <div class="key-rule-body">
+        <div class="key-rule-title">風險地格</div>
+        <div class="key-rule-text">可自由進入與穿越。懲罰的是「被困住」而非「敢走捷徑」——只有在營火時仍停留者，才失去 1SR。</div>
+        <div class="key-rule-highlight">結算：任務宣告後、壓力 +1 前</div>
+      </div>
+    </div>
+    <div class="key-rule-card" style="grid-column: 1 / -1;">
+      <div class="key-rule-icon ki5">零</div>
+      <div class="key-rule-body">
+        <div class="key-rule-title">歸零與失敗裁定</div>
+        <div class="key-rule-text">SR 或 SP 歸零時，當輪行動立即終止——但該玩家仍可在本輪被隊友救回（0AP 相鄰互助、支援行動卡或陪伴標記皆可）。最終失敗判定統一在營火階段末的失敗檢查執行，不立即中止遊戲。</div>
+        <div class="key-rule-highlight">歸零 ≠ 立即失敗，還有機會</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 地圖圖例 -->
+  <div style="margin-bottom:14px;">
+    <span style="font-size:12px;font-weight:700;color:var(--stone-mid);letter-spacing:0.08em;">地格類型（19 格六角固定版型）</span>
+  </div>
+  <div class="map-legend">
+    <div class="map-tile mt-center">
+      <div class="tile-hex" style="color:#C8CE9A;font-size:18px;">⬡</div>
+      <div class="tile-name">中央大道</div>
+      <div class="tile-effect" style="color:#8A9A4A;">全員起點<br>安全樞紐</div>
+    </div>
+    <div class="map-tile mt-safe">
+      <div class="tile-hex" style="color:#B8B5AC;font-size:18px;">⬡</div>
+      <div class="tile-name">一般地格</div>
+      <div class="tile-effect">移動、會合<br>互助通道</div>
+    </div>
+    <div class="map-tile mt-risk">
+      <div class="tile-hex" style="font-size:16px;">⚠</div>
+      <div class="tile-name">風險地格</div>
+      <div class="tile-effect" style="color:#A04030;">停留 → -1SR<br>切斷捷徑</div>
+    </div>
+    <div class="map-tile mt-station">
+      <div class="tile-hex" style="font-size:16px;">📦</div>
+      <div class="tile-name">物資站</div>
+      <div class="tile-effect" style="color:#8A600E;">花 1AP<br>+1SR</div>
+    </div>
+    <div class="map-tile mt-shelter">
+      <div class="tile-hex" style="font-size:16px;">🛖</div>
+      <div class="tile-name">庇護所</div>
+      <div class="tile-effect" style="color:#1A3A8A;">花 1AP<br>+1SP</div>
+    </div>
+  </div>
+
+  <!-- 壓力里程碑 -->
+  <div style="margin-bottom:14px;">
+    <span style="font-size:12px;font-weight:700;color:var(--stone-mid);letter-spacing:0.08em;">壓力軌與里程碑</span>
+  </div>
+  <div class="pressure-bar">
+    <div class="pressure-track">
+      <div class="pressure-seg ps-green">0 – 3<br><span style="font-size:9px;font-weight:400;">穩定</span></div>
+      <div class="pressure-seg ps-amber">4 – 6<br><span style="font-size:9px;font-weight:400;">警戒</span></div>
+      <div class="pressure-seg ps-red">7 – 10<br><span style="font-size:9px;font-weight:400;">高壓／爆表</span></div>
+    </div>
+    <div class="pressure-milestones">
+      <div class="pm-card pm3">
+        <div class="pm-val">3</div>
+        <div class="pm-effect">自下輪起，事件必須來自至少 2 名不同玩家的投入才算解決。</div>
+      </div>
+      <div class="pm-card pm6">
+        <div class="pm-val">6</div>
+        <div class="pm-effect">自下輪起，若本輪無任何 0AP 相鄰互助，不得宣告完成任務。</div>
+      </div>
+      <div class="pm-card pm10">
+        <div class="pm-val">10</div>
+        <div class="pm-effect">遊戲立即失敗。<br>壓力到頂，全隊崩潰。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 頁腳 -->
+  <footer class="doc-footer">
+    <div class="footer-brand">守護之心 · Guardian Heart</div>
+    <div class="footer-meta">社團法人台灣好鄰居協會 · V1 首輪桌測前 · 2026</div>
+  </footer>
+
+</div>
+</body>
+</html>
